@@ -1373,6 +1373,119 @@ button{-webkit-touch-callout:none;}
 #panel-records .draw-foot{margin-top:8px;padding:7px 8px 3px;min-height:32px;}
 #panel-records>.card{padding-bottom:3px;}
 
+/* v8: 顶部紧凑 / 走势标题同行 / 独码淡紫底 / 顶部按钮稍长同行 */
+/* 1) 主页顶部所有方格上下间隔缩小 */
+.topbar{padding:4px 10px;margin-bottom:5px;}
+.topbar-in{gap:8px;}
+.head-top{gap:6px;}
+.head-extra{gap:5px;}
+.title-actions{margin-top:4px;margin-bottom:0;padding-top:0;row-gap:4px;}
+.taskbar{padding:2px;gap:2px;}
+.task{padding:6px 13px;}
+.task-indicator{top:2px;bottom:2px;}
+@media (max-width:900px){
+  .topbar-in{row-gap:4px;}
+  .task{padding:6px 4px;}
+}
+@media (max-width:640px){
+  .topbar{padding:3px 8px;margin-bottom:4px;}
+  .task{padding:6px 3px;}
+}
+/* 3) 清除 / 重置 / 设置稍长一点，且与方案方格始终同一行 */
+.title-actions{flex-wrap:nowrap;gap:5px;}
+.title-actions .scheme-quick{flex:0 1 auto;min-width:0;}
+.title-actions #btnClearAll,
+.title-actions #btnResetCharts,
+.title-actions #btnSettings{
+  flex:1 1 80px;max-width:98px;min-width:0;
+  justify-content:center;padding-left:16px;padding-right:16px;
+}
+@media (max-width:640px){
+  .title-actions{gap:4px;}
+  .title-actions .scheme-quick{padding:0 3px;gap:2px;}
+  .title-actions .scheme-quick select#quickSchemeTarget{min-width:32px;}
+  .title-actions .scheme-quick select#quickSchemeCount{min-width:20px;}
+  .title-actions #btnClearAll,
+  .title-actions #btnResetCharts,
+  .title-actions #btnSettings{
+    flex:1 1 68px;max-width:none;padding-left:10px;padding-right:10px;
+  }
+}
+/* 1) 号码 / 生肖走势图：近()期固定在右侧顶部，与标题同一行不换行 */
+#panel-trend .tr-card>.card-h{flex-wrap:nowrap;gap:6px;}
+#panel-trend .tr-h h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#panel-trend .tr-h .card-h-right{flex:none;flex-wrap:nowrap;margin-left:auto;}
+#panel-trend .tr-win{flex:none;white-space:nowrap;}
+@media (max-width:640px){
+  #panel-trend .tr-h h3{font-size:12px;letter-spacing:.6px;}
+  #panel-trend .tr-win{gap:3px;}
+  #panel-trend .tr-win select{height:23px;padding:0 16px 0 6px;font-size:11px;}
+}
+/* 2) 独码栏：当前最终独立码方格淡紫色底 */
+#uniqueCurrent{
+  background:linear-gradient(180deg,#ede9fe,#ddd6fe);
+  border:1px solid rgba(167,139,250,.55);
+  border-radius:10px;padding:8px;min-height:38px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+#uniqueCurrent .unique-current-meta{flex-basis:100%;color:#5b4a86;margin-top:2px;}
+#uniqueCurrent .unique-empty{color:#6d5aa8;}
+
+/* v9: 记录/走势紧凑、独码底色调暗、最终重码栏整理 */
+/* 1) 开奖记录方格内小方格上下间距缩小 */
+#panel-records .card-h{margin-bottom:4px;}
+#panel-records .entry-in{padding-bottom:4px;}
+#panel-records .draw-table th{padding:2px 8px;}
+#panel-records .draw-table td{height:21px;padding:0 8px;}
+#panel-records .draw-table .dc{height:18px;}
+#panel-records .draw-table .dc b{font-size:10px;}
+#panel-records .draw-table .dc i{font-size:9.5px;}
+#panel-records .draw-table .nums{gap:2px;}
+#panel-records .draw-foot{margin-top:4px;padding:3px 8px 2px;min-height:26px;}
+/* 2) 走势分析：图表上移贴近标题，全部上下间隔缩小 */
+#panel-trend>.tr-card{padding:7px 10px 8px;margin-bottom:7px;}
+#panel-trend .tr-card>.card-h{padding:0 2px 2px;margin-bottom:3px;min-height:22px;}
+#panel-trend .tr-insight,#panel-trend .tr-rules,#panel-trend .tr-manual{margin:7px 0 0;padding:8px;}
+#panel-trend .tr-rules-c{margin-top:6px;}
+#panel-trend .tr-sim-controls{padding-bottom:7px;margin-bottom:7px;}
+#panel-trend .tr-predict-control{margin:5px 0 7px;gap:7px;}
+#panel-trend .tr-actions{gap:6px;margin:7px 0;}
+#panel-trend .tr-predict-summary{margin:7px 0;gap:5px;}
+#panel-trend .tr-predict-list{gap:7px;margin:8px 0;}
+#panel-trend .tr-predict-list li{padding:8px 10px;}
+#panel-trend .tr-tools{margin:8px 0;padding:8px;}
+#panel-trend .tr-manual-h{margin-bottom:5px;}
+#panel-trend .tr-picked{padding:6px;min-height:32px;margin:7px 0;gap:5px;}
+#panel-trend .tr-grid{gap:5px;}
+#panel-trend .tr-note{margin:7px 0 0;}
+#panel-trend .tr-feature-summary{margin:8px 0;padding:8px 9px;}
+#panel-trend .tr-weight{margin:7px 0;}
+/* 3) 当前最终独立码底色调暗一点 */
+#uniqueCurrent{
+  background:linear-gradient(180deg,#d9cdf2,#c3b0e8);
+  border-color:rgba(139,92,246,.5);
+}
+#uniqueCurrent .unique-current-meta{color:#4c3a78;}
+#uniqueCurrent .unique-empty{color:#5b478f;}
+/* 3) 源/剩码固定在最终重码栏最右侧同一行 */
+.final-dup-h{flex-wrap:nowrap;gap:6px;}
+.final-dup-h em{flex:none;}
+.final-dup-h small{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.final-dup-h b{flex:none;margin-left:auto;white-space:nowrap;}
+/* 3) 剔除输入的空格/逗号按钮 */
+.final-dup-row{flex-wrap:nowrap;gap:5px;}
+.final-dup-row .fdr-input{min-width:60px;}
+.fdr-sym{
+  flex:none;height:30px;min-width:34px;padding:0 7px;border-radius:7px;cursor:pointer;
+  font:inherit;font-size:11px;font-weight:800;color:#f3e4b4;
+  border:1px solid rgba(232,200,106,.4);background:rgba(232,200,106,.1);
+}
+.fdr-sym:active{transform:scale(.92);background:rgba(232,200,106,.25);}
+/* 3) 剩余未选号码方格 */
+.final-unselected{margin-top:7px;border-color:rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));}
+.final-unselected .fdr-title b{color:#cdd5e4;}
+
 </style>
 <style>
 /* ===== 简单密码屏（前端锁，仅挡随便点进来的人，密码写在公开代码里，不算真正安全） ===== */
@@ -1483,7 +1596,7 @@ button{-webkit-touch-callout:none;}
     <section class="panel" id="panel-trend">
       <div class="card tr-card" id="trCardNum">
         <div class="card-h tr-h" data-trtoggle="trCardNum">
-          <h3><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="trTitleNum">近10期特码走势图 · 全号码矩阵分析</span></h3>
+          <h3><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="trTitleNum">近10期特码走势图 · 全号码矩阵</span></h3>
           <span class="card-h-right">
             <label class="tr-win" title="走势分析统计的最近期数"><span>近</span><select id="trendWin" aria-label="走势期数"></select><span>期</span></label>
             <i class="tr-chev" aria-hidden="true"></i>
@@ -1525,7 +1638,10 @@ button{-webkit-touch-callout:none;}
       <div class="card tr-card" id="trCardZod">
         <div class="card-h tr-h" data-trtoggle="trCardZod">
           <h3><svg viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="8.6"/><path d="M12 7.2l1.3 3.5 3.5 1.3-3.5 1.3L12 16.8l-1.3-3.5L7.2 12l3.5-1.3z"/></svg><span id="trTitleZod">生肖走势图 · 每期三肖模拟</span></h3>
-          <span class="card-h-right"><i class="tr-chev" aria-hidden="true"></i></span>
+          <span class="card-h-right">
+            <label class="tr-win" title="走势统计的最近期数（与特码走势图同步）"><span>近</span><select id="trendWinZod" aria-label="生肖走势期数"></select><span>期</span></label>
+            <i class="tr-chev" aria-hidden="true"></i>
+          </span>
         </div>
         <div class="tr-body">
           <div class="tr-chart-wrap">
@@ -1674,12 +1790,16 @@ button{-webkit-touch-callout:none;}
             <div class="final-dup-row">
               <span class="fdr-lb">剔除尾号</span>
               <div class="fdr-input"><input id="finalDupTailInput" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="批量输入/粘贴尾号 0-9（空格、逗号、换行均可）"></div>
+              <button class="fdr-sym" type="button" data-fd-insert="finalDupTailInput" data-fd-char=" " title="插入空格" aria-label="插入空格">空格</button>
+              <button class="fdr-sym" type="button" data-fd-insert="finalDupTailInput" data-fd-char="," title="插入逗号" aria-label="插入逗号">，</button>
               <button class="btn mini" id="btnFinalDupTail" type="button">加入</button>
             </div>
             <div class="final-dup-tags" id="finalDupTailTags"></div>
             <div class="final-dup-row">
               <span class="fdr-lb">合并剔除</span>
               <div class="fdr-input"><input id="finalDupNumInput" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="批量输入/粘贴号码 1-49（空格、逗号、换行均可）"></div>
+              <button class="fdr-sym" type="button" data-fd-insert="finalDupNumInput" data-fd-char=" " title="插入空格" aria-label="插入空格">空格</button>
+              <button class="fdr-sym" type="button" data-fd-insert="finalDupNumInput" data-fd-char="," title="插入逗号" aria-label="插入逗号">，</button>
               <button class="btn mini" id="btnFinalDupNum" type="button">加入</button>
             </div>
             <div class="final-dup-tags" id="finalDupNumTags"></div>
@@ -1702,12 +1822,21 @@ button{-webkit-touch-callout:none;}
               <b>最终剩余号码</b>
               <small id="finalDupSource">来自多组重码筛选</small>
               <span class="spacer"></span>
-              <span class="fdr-meta" id="finalDupMeta"></span>
               <span class="fdr-count" id="finalDupCount">0 码</span>
               <button class="cp-btn" id="btnFinalDupCopy" type="button" disabled>复制</button>
               <button class="btn ghost mini" id="btnFinalDupReset" type="button">重置</button>
             </div>
             <div class="fdr-chips" id="finalDupChips"><span class="pred-empty">暂无数据</span></div>
+          </div>
+          <div class="final-dup-result final-unselected">
+            <div class="fdr-title">
+              <b>剩余未选号码</b>
+              <small>1-49 中未进入最终剩余号码</small>
+              <span class="spacer"></span>
+              <span class="fdr-count" id="finalUnselectedCount">0 码</span>
+              <button class="cp-btn" id="btnFinalUnselectedCopy" type="button" disabled>复制</button>
+            </div>
+            <div class="fdr-chips" id="finalUnselectedChips"><span class="pred-empty">暂无数据</span></div>
           </div>
         </div>
       </div>
@@ -3461,6 +3590,29 @@ function renderFinalDup(dupGroups, dupKeys, lockCount, chip){
     parts.push(`剩 ${remainArr.length} 码`);
     infoEl.textContent = parts.join(' · ');
   }
+  /* 剩余未选号码：1-49 中未进入最终剩余号码的部分 */
+  const unChipsEl = $('finalUnselectedChips');
+  const unCountEl = $('finalUnselectedCount');
+  const unCopyBtn = $('btnFinalUnselectedCopy');
+  if (unChipsEl){
+    const remainSet = new Set(remainArr);
+    const unselectedArr = baseArr.length
+      ? Array.from({length:49}, (_, i) => i + 1).filter(n => !remainSet.has(n))
+      : [];
+    unChipsEl.innerHTML = unselectedArr.length
+      ? unselectedArr.map(chip).join('')
+      : `<span class="pred-empty">${baseArr.length ? '无未选号码' : '暂无数据'}</span>`;
+    if (unCountEl) unCountEl.textContent = `${unselectedArr.length} 码`;
+    if (unCopyBtn){
+      if (unselectedArr.length){
+        unCopyBtn.disabled = false;
+        unCopyBtn.setAttribute('data-copy', unselectedArr.map(pad).join(' '));
+      } else {
+        unCopyBtn.disabled = true;
+        unCopyBtn.removeAttribute('data-copy');
+      }
+    }
+  }
 }
 
 $('btnUniqueLock').onclick = () => {
@@ -3535,6 +3687,20 @@ function addNumExcludeFromInput(){
 }
 $('btnFinalDupTail').onclick = addTailExcludeFromInput;
 $('btnFinalDupNum').onclick = addNumExcludeFromInput;
+/* 数字键盘没有空格/逗号时，用按钮在光标处插入分隔符 */
+document.querySelectorAll('[data-fd-insert]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = $(btn.dataset.fdInsert);
+    if (!input) return;
+    const ch = btn.dataset.fdChar || ' ';
+    const start = input.selectionStart == null ? input.value.length : input.selectionStart;
+    const end = input.selectionEnd == null ? input.value.length : input.selectionEnd;
+    input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+    input.focus();
+    try{ input.setSelectionRange(start + ch.length, start + ch.length); }catch(e){}
+    haptic(6);
+  });
+});
 $('finalDupTailInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTailExcludeFromInput(); });
 $('finalDupNumInput').addEventListener('keydown', e => { if (e.key === 'Enter') addNumExcludeFromInput(); });
 /* 粘贴后自动尝试加入（批量粘贴更顺手） */
@@ -4345,10 +4511,12 @@ function trSetMsg(id, html){
 }
 
 function renderTrendWinSelect(){
-  const sel = $('trendWin');
-  if (!sel) return;
-  if (!sel.options.length) sel.innerHTML = TR_WINS.map(w => `<option value="${w}">${w}</option>`).join('');
-  sel.value = String(state.trend.win);
+  ['trendWin','trendWinZod'].forEach(id => {
+    const sel = $(id);
+    if (!sel) return;
+    if (!sel.options.length) sel.innerHTML = TR_WINS.map(w => `<option value="${w}">${w}</option>`).join('');
+    sel.value = String(state.trend.win);
+  });
 }
 
 function renderManualGrids(){
@@ -4574,7 +4742,7 @@ function veValidationMarkup(kind,all){
 function veRefreshPanels(){if(activeTab==='trend')renderTrendPredictions();}
 function veFoldPrediction(html,kind,f,all){
   const match=html.match(/<div class="tr-predict-summary">[\s\S]*?<\/div>/),chips=match?match[0]:'';if(match)html=html.replace(match[0],'');
-  let actual='';if(kind==='num'){const result=html.match(/<div class="tr-predict-result">[\s\S]*?<\/div>/);if(result){actual=result[0];html=html.replace(result[0],'');}}
+  let actual='';{const result=html.match(/<div class="tr-predict-result">[\s\S]*?<\/div>/);if(result){actual=result[0];html=html.replace(result[0],'');}}
   html=html.replace('<ol class="tr-predict-list">','<details class="tr-tools" data-tr-panelkey="scores"><summary>展开逐项规则分与理由</summary><ol class="tr-predict-list">').replace('</ol>','</ol></details>');
   return chips+actual+`<details class="tr-tools ve-all-details" data-tr-panelkey="all-explanations"><summary>${f.rows.length?'展开说明、规则分与验证':'展开样本状态、说明与验证'}</summary>`+html+veModelMarkup(f)+veValidationMarkup(kind,all)+(kind==='num'?veCosmicMarkup(f,all):'')+'</details>';
 }
@@ -4754,17 +4922,22 @@ function trBindChartTouch(){
 }
 
 function trRuleDefs(kind){
-  return kind==='num' ? [['heat','窗口频次',20],['miss','窗口遗漏',10],['extend','均差延伸',20],['reverse','连续高低位反向',15],['alternate','高低交替',15],['turn','单向回转',10],['breakout','离开密集区',10],['regression','线性趋势延伸',12],['meanreturn','均值回归',12],['range','区间支撑阻力',10],['breakfollow','区间突破延伸',10],['volatility','步幅波动带',10],['numcycle','同号间隔',8],['tail','尾数聚集',8],['parity','奇偶平衡',6],['neighbor','邻号小步移动',6],['analogue','历史相似路径',12],['multiscale','多尺度共振',10],['vshape','V形与倒V转折',10],['mountain','山字多峰形',8],['pyramid','金字塔形',10],['stair','梯字形',8],['flat','连续一字形',6],['band','波段形',8],['column','柱形跃迁',8],['zigzag','曲折形',8],['cosmicCycle','宇宙法则·周期假设（未验证）',0],['cosmicMirror','宇宙法则·对称假设（未验证）',0],['cosmicGolden','宇宙法则·黄金分割假设（未验证）',0]] :
-    [['heat','窗口频次',20],['miss','窗口遗漏',10],['transition','前项转移',25],['cycle','间隔匹配',20],['absent','缺席至少8期',10],['cluster','离开连续同肖',10]];
+  /* v9 科学化默认：开奖近似独立均匀，历史形态不构成可验证的预测力。
+     只保留弱描述信号并压低权重（频次为主，遗漏/分布/均值回归为辅），
+     关闭互相矛盾的延伸类与图形形态类规则，避免小样本过拟合。 */
+  return kind==='num' ? [['heat','窗口频次',12],['miss','窗口遗漏',4],['extend','均差延伸',0],['reverse','连续高低位反向',3],['alternate','高低交替',0],['turn','单向回转',0],['breakout','离开密集区',0],['regression','线性趋势延伸',0],['meanreturn','均值回归',4],['range','区间支撑阻力',3],['breakfollow','区间突破延伸',0],['volatility','步幅波动带',6],['numcycle','同号间隔',0],['tail','尾数聚集',3],['parity','奇偶平衡',2],['neighbor','邻号小步移动',0],['analogue','历史相似路径',5],['multiscale','多尺度共振',4],['vshape','V形与倒V转折',0],['mountain','山字多峰形',0],['pyramid','金字塔形',0],['stair','梯字形',0],['flat','连续一字形',0],['band','波段形',0],['column','柱形跃迁',0],['zigzag','曲折形',0],['cosmicCycle','宇宙法则·周期假设（未验证）',0],['cosmicMirror','宇宙法则·对称假设（未验证）',0],['cosmicGolden','宇宙法则·黄金分割假设（未验证）',0]] :
+    [['heat','窗口频次',12],['miss','窗口遗漏',4],['transition','前项转移',6],['cycle','间隔匹配',0],['absent','缺席至少8期',2],['cluster','离开连续同肖',0]];
 }
 function trCleanSim(raw, fallback){
   const s=raw&&typeof raw==='object'?raw:{};
-  const out={schema:2,snapshots:Array.isArray(s.snapshots)?s.snapshots.filter(x=>x&&x.schema===2&&['num','zodiac'].includes(x.kind)&&Array.isArray(x.rows)&&Array.isArray(x.input)):[],mapping:{},validation:veCleanValidation(s.validation),groupAuto:gaCleanState(s.groupAuto)};
+  const out={schema:2,rulesRev:9,snapshots:Array.isArray(s.snapshots)?s.snapshots.filter(x=>x&&x.schema===2&&['num','zodiac'].includes(x.kind)&&Array.isArray(x.rows)&&Array.isArray(x.input)):[],mapping:{},validation:veCleanValidation(s.validation),groupAuto:gaCleanState(s.groupAuto)};
   for(const [issue,year] of Object.entries(s.mapping||{})) if(Number.isInteger(year)&&year>=1900&&year<=2100) out.mapping[issue]=year;
+  /* v9 一次性迁移：旧版保存的规则权重重置为新的科学化默认，之后用户改动正常保留 */
+  const useNewDefaults = s.rulesRev !== 9;
   for(const kind of ['num','zodiac']){
     const c=s[kind]&&typeof s[kind]==='object'?s[kind]:{};
     out[kind]={win:Number.isInteger(c.win)&&c.win>=1&&c.win<=200?c.win:(fallback||10),issue:typeof c.issue==='string'?c.issue:null,rules:{}};
-    for(const [id,,weight] of trRuleDefs(kind)) out[kind].rules[id]=Number.isFinite(c.rules?.[id])&&c.rules[id]>=0&&c.rules[id]<=100?c.rules[id]:weight;
+    for(const [id,,weight] of trRuleDefs(kind)) out[kind].rules[id]=(!useNewDefaults&&Number.isFinite(c.rules?.[id])&&c.rules[id]>=0&&c.rules[id]<=100)?c.rules[id]:weight;
   }
   return out;
 }
@@ -5023,7 +5196,7 @@ let trCurrentForecasts={},trBacktests={},trBacktestRunning=false;
 function trLabel(kind,value){return kind==='num'?pad(value):ZODIAC[value];}
 function trRulesMarkup(kind){
   const cfg=state.trend.sim[kind];
-  return '<details class="tr-tools" data-tr-panelkey="rules"><summary>规则开关与权重</summary><div class="tr-predict-meta">权重范围0—100，0表示停用。保存后使用新规则版本；旧存档保留。频次系数=min(1,次数/样本数×2)，遗漏系数=遗漏/样本数；延伸按距离衰减，回归按均值距离，波动带按差分尺度，同号周期需至少3次出现，相似路径按历史匹配加权，多尺度需至少两个窗口一致。不同情景分别计分，未触发项不计分。</div>'+trRuleDefs(kind).map(([id,name])=>`<label class="tr-weight"><input type="checkbox" data-tr-enable="${kind}" data-rule="${id}" ${cfg.rules[id]>0?'checked':''}>${name}<input type="number" data-tr-weight="${kind}" data-rule="${id}" min="0" max="100" step="1" value="${cfg.rules[id]}" aria-label="${name}权重"></label>`).join('')+`<div class="tr-actions"><button class="btn ghost mini" type="button" data-tr-apply="${kind}">保存规则</button><button class="btn ghost mini" type="button" data-tr-default="${kind}">恢复默认规则</button></div></details>`;
+  return '<details class="tr-tools" data-tr-panelkey="rules"><summary>规则开关与权重</summary><div class="tr-predict-meta">新版默认（科学化）：开奖近似独立均匀，任何历史形态都不能证明下期更易开出，规则分不是中奖概率。默认只保留弱描述信号并压低权重——窗口频次为主，遗漏、步幅波动带、均值回归、多尺度、相似路径为辅；关闭互相矛盾的延伸类（均差/趋势/突破/交替/回转）和图形形态类（山字/金字塔/梯字/一字/波段/柱形/曲折/V形）及宇宙法则假设，避免小样本过拟合。权重范围0—100，0表示停用；保存后使用新规则版本，旧存档保留。</div>'+trRuleDefs(kind).map(([id,name])=>`<label class="tr-weight"><input type="checkbox" data-tr-enable="${kind}" data-rule="${id}" ${cfg.rules[id]>0?'checked':''}>${name}<input type="number" data-tr-weight="${kind}" data-rule="${id}" min="0" max="100" step="1" value="${cfg.rules[id]}" aria-label="${name}权重"></label>`).join('')+`<div class="tr-actions"><button class="btn ghost mini" type="button" data-tr-apply="${kind}">保存规则</button><button class="btn ghost mini" type="button" data-tr-default="${kind}">恢复默认规则</button></div></details>`;
 }
 function trArchiveMarkup(kind,all){
   const snaps=state.trend.sim.snapshots.filter(s=>s.kind===kind),done=snaps.filter(s=>s.result),hits=done.filter(s=>s.result.hit).length;
@@ -5143,7 +5316,7 @@ function trendInsight(rec){
   const numEl = $('numAnalysis'), zodEl = $('zodiacAdvice');
   const titleN = $('trTitleNum'), titleZ = $('trTitleZod');
   const w = state.trend.win;
-  if (titleN) titleN.textContent = `近${w}期特码走势图 · 全号码矩阵分析`;
+  if (titleN) titleN.textContent = `近${w}期特码走势图 · 全号码矩阵`;
   if (titleZ) titleZ.textContent = `近${w}期生肖走势图 · 每期三肖模拟`;
   if (!rec.length){ if (numEl) numEl.innerHTML = ''; if (zodEl) zodEl.innerHTML = ''; return; }
   const last = rec[rec.length - 1];
@@ -5187,7 +5360,7 @@ function buildTrendOption(rec,kind){
   for(let pi=0;pi<periods.length;pi++)for(let yi=0;yi<names.length;yi++)bg.push([pi,yi]);
   return {
     backgroundColor:'transparent',animation:false,textStyle:{fontFamily:'Arial, PingFang SC, Microsoft YaHei, sans-serif'},
-    grid:{left:28,right:34,top:24,bottom:52},
+    grid:{left:28,right:34,top:10,bottom:52},
     tooltip:Object.assign({},TR_TIP,{trigger:'axis',borderColor:'#536174',extraCssText:'box-shadow:none;',
       axisPointer:{type:'cross',label:{show:false},crossStyle:{color:'#596679',width:1,type:'dashed'}},
       formatter:params=>{
@@ -5366,11 +5539,15 @@ function renderTrend(){
     const head = e.target.closest('[data-trrules]');
     if (head && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); head.click(); }
   });
-  $('trendWin').addEventListener('change', e => {
-    const w = Number(e.target.value);
-    state.trend.win = TR_WINS.includes(w) ? w : 10;
-    save(); haptic(8);
-    renderTrend();
+  ['trendWin','trendWinZod'].forEach(id => {
+    const sel = $(id);
+    if (!sel) return;
+    sel.addEventListener('change', e => {
+      const w = Number(e.target.value);
+      state.trend.win = TR_WINS.includes(w) ? w : 10;
+      save(); haptic(8);
+      renderTrend();
+    });
   });
   const clearKind = (btn, kind, label) => {
     const arr = kind === 'n' ? state.trend.nums : state.trend.zods;
